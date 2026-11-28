@@ -3,31 +3,57 @@ const country = document.querySelector("#country");
 const countryName = document.querySelector("#country-name");
 const capital = document.querySelector("#capital");
 const region = document.querySelector("#region");
+const subregion = document.querySelector("#subregion");
+const population = document.querySelector("#population");
+const languages = document.querySelector("#languages");
 
-// TODO J1: Select the subregion and population elements using querySelector.
+// Format API values that may be returned as strings, arrays, or objects.
+function formatValue(value) {
+    if (Array.isArray(value)) {
+        return value
+            .map(item => typeof item === "object" && item !== null
+                ? item.name || item.common || ""
+                : item)
+            .filter(Boolean)
+            .join(", ");
+    }
+
+    if (value && typeof value === "object") {
+        return Object.values(value)
+            .map(item => typeof item === "object" && item !== null
+                ? item.name || item.common || ""
+                : item)
+            .filter(Boolean)
+            .join(", ");
+    }
+
+    return value ?? "Not available";
+}
 
 form.addEventListener("submit", function(event) {
-    // TODO J2: Prevent the default form submission.
+    event.preventDefault();
+    const selectedCountry = country.value;
 
-    // TODO J3: Retrieve the dropdown value and store it in selectedCountry.
-    
     const url = "https://countries.dev/alpha/" + selectedCountry;
     countryName.textContent = "Loading...";
 
-    // TODO J4: Use fetch() to request information from url.
-    
-    // TODO J5: Add a .then() that parses the response as JSON.
-    
-    // Insert both lines directly above the .then() below.
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Country request failed: ${response.status}`);
+            }
+            return response.json();
+        })
         .then(data => {
             console.log(data);
             countryName.textContent = data.name;
-
-            // TODO J6: Display the capital.
-            // TODO J7: Display the region.
-            // TODO J8: Display the subregion.
-            // TODO J9: Display the population.
-            // TODO J10: Display your additional detail (Part 4).
+            capital.textContent = formatValue(data.capital);
+            region.textContent = data.region ?? "Not available";
+            subregion.textContent = data.subregion ?? "Not available";
+            population.textContent = typeof data.population === "number"
+                ? data.population.toLocaleString()
+                : formatValue(data.population);
+            languages.textContent = formatValue(data.languages);
         })
         .catch(error => {
             console.error(error);
