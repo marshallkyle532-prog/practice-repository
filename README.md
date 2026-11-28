@@ -10,7 +10,7 @@ Use the country selector to test these three cases. Confirm the country identity
 | --- | --- | --- | --- | --- | --- |
 | Ghana | GH | Accra | Africa | Western Africa | Displays the API population with thousands separators |
 | Jamaica | JM | Kingston | Americas | Caribbean | Displays the API population with thousands separators |
-| Kenya | KE | Nairobi | Africa | Eastern Africa | Displays the API population with thousands separators |
+| Senegal | SN | Dakar | Africa | Western Africa | Displays the API population with thousands separators |
 
 For each case, choose the country, click **Explore Country**, and verify the information card updates. These are expected results; confirm the live population and language values in the browser because they come directly from the API.
 
