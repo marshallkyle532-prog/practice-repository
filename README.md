@@ -1,15 +1,19 @@
 # Roots & Routes — country explorer
 
-Choose a country and submit the form to load its information from the countries.dev API. The page displays the country's name, capital, region, subregion, population, and languages. Languages are the additional country detail displayed for Part 4.
+Choose a country and submit the form to load its information from the countries.dev API. The page displays the country's name, capital, region, subregion, population, and languages. The response is also logged in the browser developer console.
 
 ## Test cases
 
-Use the country selector to test these three cases. The country identity and geographic fields below are the expected API outcomes; population is read from the API response and formatted with thousands separators, so its exact value depends on the dataset snapshot.
+Use the country selector to test these three cases. Confirm the country identity and geographic fields below, as well as a non-empty population and languages value. Population is formatted from the live API response, so it may differ as data is updated.
 
-| Country | Code | Capital | Region | Subregion | Population |
+| Country | Code | Expected capital | Expected region | Expected subregion | Population outcome |
 | --- | --- | --- | --- | --- | --- |
-| Ghana | GH | Accra | Africa | Western Africa | API response |
-| Jamaica | JM | Kingston | Americas | Caribbean | API response |
-| Kenya | KE | Nairobi | Africa | Eastern Africa | API response |
+| Ghana | GH | Accra | Africa | Western Africa | Displays the API population with thousands separators |
+| Jamaica | JM | Kingston | Americas | Caribbean | Displays the API population with thousands separators |
+| Kenya | KE | Nairobi | Africa | Eastern Africa | Displays the API population with thousands separators |
 
-For each case, confirm the country name and fields appear in the card, including a non-empty population and languages value. The response is also logged in the browser developer console. This repository change was not run in a browser, so these are test cases and expected outcomes rather than a claim of completed live API verification.
+For each case, choose the country, click **Explore Country**, and verify the information card updates. These are expected results; confirm the live population and language values in the browser because they come directly from the API.
+
+## Additional detail
+
+Languages is the additional API property displayed by the page. The JavaScript formats language values whether the API returns them as an array, an object, or a string.
