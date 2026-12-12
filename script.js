@@ -1,62 +1,26 @@
-const form = document.querySelector("#country-form");
-const country = document.querySelector("#country");
-const countryName = document.querySelector("#country-name");
-const capital = document.querySelector("#capital");
-const region = document.querySelector("#region");
-const subregion = document.querySelector("#subregion");
-const population = document.querySelector("#population");
-const languages = document.querySelector("#languages");
+const detailsButton = document.querySelector("#details-button");
+const details = document.querySelector("#details");
 
-// Format API values that may be returned as strings, arrays, or objects.
-function formatValue(value) {
-    if (Array.isArray(value)) {
-        return value
-            .map(item => typeof item === "object" && item !== null
-                ? item.name || item.common || ""
-                : item)
-            .filter(Boolean)
-            .join(", ");
-    }
+// J1: Select the form, name input, email input, event dropdown,
+// and message paragraph. Use meaningful variable names.
 
-    if (value && typeof value === "object") {
-        return Object.values(value)
-            .map(item => typeof item === "object" && item !== null
-                ? item.name || item.common || ""
-                : item)
-            .filter(Boolean)
-            .join(", ");
-    }
-
-    return value ?? "Not available";
-}
-
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
-    const selectedCountry = country.value;
-
-    const url = "https://countries.dev/alpha/" + selectedCountry;
-    countryName.textContent = "Loading...";
-
-    fetch(url)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Country request failed: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            console.log(data);
-            countryName.textContent = data.name;
-            capital.textContent = formatValue(data.capital);
-            region.textContent = data.region ?? "Not available";
-            subregion.textContent = data.subregion ?? "Not available";
-            population.textContent = typeof data.population === "number"
-                ? data.population.toLocaleString()
-                : formatValue(data.population);
-            languages.textContent = formatValue(data.languages);
-        })
-        .catch(error => {
-            console.error(error);
-            countryName.textContent = "Unable to load country information.";
-        });
+// J2: Correct the event type below so the button responds to a click.
+detailsButton.addEventListener("change", function() {
+    // J3: Write an if/else statement that checks details.hidden.
+    // If hidden, show the paragraph and change the button text to Hide event details.
+    // Otherwise, hide the paragraph and change the text to Show event details.
+    // Use the hidden property (true or false) and textContent.
 });
+
+// J4: Write a submit event listener for the form.
+// Inside its callback, complete J5-J9:
+// J5: Prevent the default form submission.
+// J6: Retrieve the name, email and selected event values.
+//     Use trim() on the name and email to remove surrounding whitespace.
+// J7: Check whether any of the three values are empty.
+//     If so, display an appropriate error message.
+// J8: Otherwise, check whether the email is invalid.
+//     Hint: the email input's validity.valid property is true for a valid format.
+//     Display an appropriate error message if invalid.
+// J9: Otherwise, display a personalized confirmation using the name and event.
+//     Use textContent for all messages. Close the listener correctly.
