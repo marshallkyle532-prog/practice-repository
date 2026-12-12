@@ -6,35 +6,33 @@ const emailInput = document.querySelector("#email");
 const eventSelect = document.querySelector("#event");
 const messageParagraph = document.querySelector("#message");
 
-detailsButton.addEventListener("click", function() {
-    if (details.hidden) {
-        details.hidden = false;
-        detailsButton.textContent = "Hide event details";
-        detailsButton.setAttribute("aria-expanded", "true");
-    } else {
-        details.hidden = true;
-        detailsButton.textContent = "Show event details";
-        detailsButton.setAttribute("aria-expanded", "false");
-    }
+function setDetailsVisibility(isVisible) {
+    details.hidden = !isVisible;
+    detailsButton.textContent = isVisible ? "Hide event details" : "Show event details";
+    detailsButton.setAttribute("aria-expanded", String(isVisible));
+}
+
+detailsButton.addEventListener("click", () => {
+    setDetailsVisibility(details.hidden);
 });
 
-interestForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+interestForm.addEventListener("submit", (submitEvent) => {
+    submitEvent.preventDefault();
 
     const name = nameInput.value.trim();
     const email = emailInput.value.trim();
     const selectedEvent = eventSelect.value;
 
     if (!name || !email || !selectedEvent) {
-        messageParagraph.textContent = "Please enter your name and email and choose an event.";
+        messageParagraph.textContent = "Please add your name and email, then choose an event.";
         return;
     }
 
     emailInput.value = email;
     if (!emailInput.validity.valid) {
-        messageParagraph.textContent = "Please enter a valid email address.";
+        messageParagraph.textContent = "That email address doesn't look quite right. Please check it and try again.";
         return;
     }
 
-    messageParagraph.textContent = `Thanks, ${name}! You expressed interest in ${selectedEvent}.`;
+    messageParagraph.textContent = `Thanks, ${name}! We're excited you're interested in ${selectedEvent}.`;
 });
